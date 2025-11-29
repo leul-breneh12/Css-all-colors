@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>500+ Color Reference</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #f7f7f7;
+    color: #333;
+  }
+  h1 {
+    text-align: center;
+  }
+  .table-container {
+    max-height: 80vh;
+    overflow-y: auto;
+    margin-top: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th, td {
+    border: 1px solid #ccc;
+    padding: 6px 8px;
+    text-align: left;
+    font-size: 13px;
+  }
+  th {
+    background-color: #333;
+    color: #fff;
+    position: sticky;
+    top: 0;
+  }
+  .color-box {
+    width: 60px;
+    height: 20px;
+    display: inline-block;
+    border: 1px solid #999;
+  }
+</style>
+</head>
+<body>
+
+<h1>500+ Colors Reference</h1>
+<div class="table-container">
+<table id="color-table">
+  <thead>
+    <tr>
+      <th>Color Name</th>
+      <th>Preview</th>
+      <th>Hex Code</th>
+      <th>Suggested Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+  </tbody>
+</table>
+</div>
+
+<script>
+const namedColors = [
+"AliceBlue","AntiqueWhite","Aqua","Aquamarine","Azure","Beige","Bisque","Black",
+"BlanchedAlmond","Blue","BlueViolet","Brown","BurlyWood","CadetBlue","Chartreuse",
+"Chocolate","Coral","CornflowerBlue","Cornsilk","Crimson","Cyan","DarkBlue","DarkCyan",
+"DarkGoldenRod","DarkGray","DarkGreen","DarkKhaki","DarkMagenta","DarkOliveGreen",
+"DarkOrange","DarkOrchid","DarkRed","DarkSalmon","DarkSeaGreen","DarkSlateBlue",
+"DarkSlateGray","DarkTurquoise","DarkViolet","DeepPink","DeepSkyBlue","DimGray",
+"DodgerBlue","FireBrick","FloralWhite","ForestGreen","Fuchsia","Gainsboro","GhostWhite",
+"Gold","GoldenRod","Gray","Green","GreenYellow","HoneyDew","HotPink","IndianRed","Indigo",
+"Ivory","Khaki","Lavender","LavenderBlush","LawnGreen","LemonChiffon","LightBlue","LightCoral",
+"LightCyan","LightGoldenRodYellow","LightGray","LightGreen","LightPink","LightSalmon",
+"LightSeaGreen","LightSkyBlue","LightSlateGray","LightSteelBlue","LightYellow","Lime",
+"LimeGreen","Linen","Magenta","Maroon","MediumAquaMarine","MediumBlue","MediumOrchid",
+"MediumPurple","MediumSeaGreen","MediumSlateBlue","MediumSpringGreen","MediumTurquoise",
+"MediumVioletRed","MidnightBlue","MintCream","MistyRose","Moccasin","NavajoWhite","Navy",
+"OldLace","Olive","OliveDrab","Orange","OrangeRed","Orchid","PaleGoldenRod","PaleGreen",
+"PaleTurquoise","PaleVioletRed","PapayaWhip","PeachPuff","Peru","Pink","Plum","PowderBlue",
+"Purple","RebeccaPurple","Red","RosyBrown","RoyalBlue","SaddleBrown","Salmon","SandyBrown",
+"SeaGreen","SeaShell","Sienna","Silver","SkyBlue","SlateBlue","SlateGray","Snow","SpringGreen",
+"SteelBlue","Tan","Teal","Thistle","Tomato","Turquoise","Violet","Wheat","White","WhiteSmoke",
+"Yellow","YellowGreen"
+];
+
+const tbody = document.querySelector("#color-table tbody");
+
+// Function to convert rgb to hex
+function rgbToHex(rgb) {
+  const [r,g,b] = rgb.match(/\d+/g);
+  return "#" + [r,g,b].map(x => parseInt(x).toString(16).padStart(2,'0')).join('');
+}
+
+// Add named colors
+namedColors.forEach(name => {
+  const temp = document.createElement("div");
+  temp.style.color = name;
+  document.body.appendChild(temp);
+  const cs = window.getComputedStyle(temp).color;
+  document.body.removeChild(temp);
+  const hex = rgbToHex(cs);
+
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>${name}</td>
+    <td><span class="color-box" style="background-color:${name};"></span></td>
+    <td>${hex}</td>
+    <td>Primary / Accent / Background</td>
+  `;
+  tbody.appendChild(tr);
+});
+
+// Add additional random colors to reach 500+
+const totalColors = 500;
+for(let i = namedColors.length; i < totalColors; i++) {
+  const r = Math.floor(Math.random()*256);
+  const g = Math.floor(Math.random()*256);
+  const b = Math.floor(Math.random()*256);
+  const hex = `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td>Custom ${hex}</td>
+    <td><span class="color-box" style="background-color:${hex};"></span></td>
+    <td>${hex}</td>
+    <td>Custom / Accent / Highlight</td>
+  `;
+  tbody.appendChild(tr);
+}
+</script>
+
+</body>
+</html>
